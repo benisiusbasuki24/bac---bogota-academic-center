@@ -28,6 +28,7 @@ import {
   Sun,
   Users,
   X,
+  UploadCloud,
 } from 'lucide-react';
 
 type CategoryType = 'utama' | 'kurikulum' | 'kepegawaian' | 'layanan';
@@ -144,6 +145,20 @@ const RESOURCES: ResourceItem[] = [
     isExternal: true,
   },
   {
+    id: 'arsipbogo',
+    title: 'Unggah Dokumen',
+    description:
+      'Platform terpadu bagi guru, Kepala Sekolah, dan Tata Usaha untuk mengelola perangkat ajar, laporan, dan dokumen resmi sekolah secara real-time.',
+    url: 'https://arsipbogo.vercel.app/',
+    domainLabel: 'arsipbogo.vercel.app',
+    category: 'utama',
+    categoryLabel: 'Arsip & Dokumen',
+    iconKey: 'UploadCloud',
+    tintClass:
+      'bg-violet-50 text-violet-700 border-violet-200/70 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60',
+    isExternal: true,
+  },
+  {
     id: 'kurikulum-merdeka',
     title: 'Pusat Kurikulum & Modul Ajar',
     description:
@@ -254,9 +269,9 @@ export default function App() {
       const saved = localStorage.getItem('bogota_bookmarks_v2');
       return saved
         ? JSON.parse(saved)
-        : ['website-bogota', 'sibogo', 'prebogo', 'rkt-gen', 'soalator', 'kainpel'];
+        : ['website-bogota', 'sibogo', 'prebogo', 'rkt-gen', 'soalator', 'kainpel', 'arsipbogo'];
     } catch {
-      return ['website-bogota', 'sibogo', 'prebogo', 'rkt-gen', 'soalator', 'kainpel'];
+      return ['website-bogota', 'sibogo', 'prebogo', 'rkt-gen', 'soalator', 'kainpel', 'arsipbogo'];
     }
   });
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -383,6 +398,8 @@ export default function App() {
         return <Calendar className={cls} />;
       case 'ShieldCheck':
         return <ShieldCheck className={cls} />;
+      case 'UploadCloud':
+        return <UploadCloud className={cls} />;
       default:
         return <Globe className={cls} />;
     }
