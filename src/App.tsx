@@ -372,10 +372,10 @@ export default function App() {
   const externalResources = filteredResources.filter((r) => r.isExternal);
   const internalResources = filteredResources.filter((r) => !r.isExternal);
 
-  const quickLaunchItems = RESOURCES.filter((r) => r.isExternal && bookmarks.includes(r.id)).slice(
-    0,
-    4
-  );
+  const quickLaunchIds = ['arsipbogo', 'kainpel', 'prebogo', 'sibogo'];
+  const quickLaunchItems = quickLaunchIds
+    .map((id) => RESOURCES.find((r) => r.id === id))
+    .filter(Boolean) as ResourceItem[];
 
   const renderIcon = (key: string) => {
     const cls = 'w-5 h-5';
