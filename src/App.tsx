@@ -286,6 +286,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedInternal, setSelectedInternal] = useState<ResourceItem | null>(null);
+  const [activeFrameResource, setActiveFrameResource] = useState<ResourceItem | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -489,25 +490,19 @@ export default function App() {
     const cardClassName =
       'group block text-left w-full bg-white dark:bg-[#111827] rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)] dark:hover:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.45)] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400';
 
-    if (res.isExternal) {
-      return (
-        <a
-          key={res.id}
-          href={res.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cardClassName}
-        >
-          {cardContent}
-        </a>
-      );
-    }
+    const handleCardClick = () => {
+      if (res.isExternal) {
+        setActiveFrameResource(res);
+      } else {
+        setSelectedInternal(res);
+      }
+    };
 
     return (
       <button
         key={res.id}
         type="button"
-        onClick={() => setSelectedInternal(res)}
+        onClick={handleCardClick}
         className={cardClassName}
       >
         {cardContent}
@@ -736,12 +731,11 @@ export default function App() {
                 {quickLaunchItems.length > 0 ? (
                   <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
                     {quickLaunchItems.map((item) => (
-                      <a
+                      <button
                         key={item.id}
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group py-2.5 flex items-center justify-between gap-3 text-sm hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                        type="button"
+                        onClick={() => setActiveFrameResource(item)}
+                        className="group py-2.5 flex items-center justify-between gap-3 text-sm text-left w-full hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
                       >
                         <div className="min-w-0">
                           <p className="font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-400 truncate transition-colors">
@@ -752,7 +746,7 @@ export default function App() {
                           </p>
                         </div>
                         <ArrowUpRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-blue-700 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </a>
+                      </button>
                     ))}
                   </div>
                 ) : (
@@ -1083,6 +1077,84 @@ export default function App() {
                   >
                     Tutup
                   </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* External Frame Viewer Modal */}
+        <AnimatePresence>
+          {activeFrameResource && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="fixed inset-0 z-50 flex flex-col bg-slate-950/70 backdrop-blur-xs p-2 sm:p-4 md:p-6"
+              onClick={() => setActiveFrameResource(null)}
+            >
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="frame-modal-title"
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="flex flex-col flex-1 w-full max-w-7xl mx-auto bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+              >
+                {/* Frame Header */}
+                <div className="h-14 px-4 sm:px-6 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 shrink-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${activeFrameResource.tintClass}`}
+                    >
+                      {renderIcon(activeFrameResource.iconKey)}
+                    </div>
+                    <div className="min-w-0">
+                      <h3
+                        id="frame-modal-title"
+                        className="text-sm font-semibold text-slate-900 dark:text-white truncate"
+                      >
+                        {activeFrameResource.title}
+                      </h3>
+                      <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                        {activeFrameResource.url}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={activeFrameResource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5"
+                    >
+                      <span>Buka Tab Baru</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFrameResource(null)}
+                      aria-label="Tutup bingkai"
+                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Frame Body / Iframe */}
+                <div className="flex-1 relative bg-slate-100 dark:bg-[#090D16]">
+                  <iframe
+                    src={activeFrameResource.url}
+                    title={activeFrameResource.title}
+                    className="w-full h-full border-0 bg-white dark:bg-slate-900"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+                  />
                 </div>
               </motion.div>
             </motion.div>
