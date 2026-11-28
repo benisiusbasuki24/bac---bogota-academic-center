@@ -46,6 +46,17 @@ interface ResourceItem {
 
 const INITIAL_RESOURCES: ResourceItem[] = [
   {
+    id: 'website-bogota',
+    title: 'Website Bogota',
+    description: 'Situs web resmi sekolah/lembaga Bogota Academic Center untuk informasi publik dan profil institusi.',
+    url: 'https://sdbopkrigondolayu.sch.id',
+    category: 'utama',
+    iconName: 'Compass',
+    badge: 'Resmi',
+    isExternal: true,
+    status: 'online'
+  },
+  {
     id: 'sibogo',
     title: 'Sistem Informasi Bogota',
     description: 'Portal pusat data akademik, pengelolaan nilai siswa, rapor, dan administrasi sekolah terpadu.',
@@ -145,9 +156,9 @@ export default function App() {
   const [bookmarks, setBookmarks] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('bogota_bookmarks');
-      return saved ? JSON.parse(saved) : ['sibogo', 'prebogo', 'rkt-gen', 'soalator'];
+      return saved ? JSON.parse(saved) : ['website-bogota', 'sibogo', 'prebogo', 'rkt-gen', 'soalator'];
     } catch {
-      return ['sibogo', 'prebogo', 'rkt-gen', 'soalator'];
+      return ['website-bogota', 'sibogo', 'prebogo', 'rkt-gen', 'soalator'];
     }
   });
   const [darkMode, setDarkMode] = useState<boolean>(() => {
