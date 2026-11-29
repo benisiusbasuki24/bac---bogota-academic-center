@@ -289,11 +289,11 @@ export default function App() {
             {/* Navbar Menu with Dropdown Categories */}
             <nav
               aria-label="Navigasi Utama"
-              className="hidden md:flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400"
+              className="hidden md:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400"
             >
               <a
                 href="#top"
-                className="px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors"
               >
                 Beranda
               </a>
@@ -306,7 +306,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setOpenDropdown(isOpen ? null : cat.key)}
-                      className={`px-3 py-2 rounded-lg flex items-center gap-1.5 transition-colors ${
+                      className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors ${
                         isOpen
                           ? 'bg-slate-200/70 dark:bg-slate-800 text-slate-900 dark:text-white'
                           : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60'
