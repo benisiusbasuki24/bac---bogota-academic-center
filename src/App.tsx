@@ -293,7 +293,7 @@ export default function App() {
             >
               <a
                 href="#top"
-                className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap shrink-0"
               >
                 Beranda
               </a>
@@ -306,7 +306,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setOpenDropdown(isOpen ? null : cat.key)}
-                      className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors ${
+                      className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                         isOpen
                           ? 'bg-slate-200/70 dark:bg-slate-800 text-slate-900 dark:text-white'
                           : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60'
@@ -314,7 +314,7 @@ export default function App() {
                     >
                       <span>{cat.label}</span>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -553,7 +553,9 @@ export default function App() {
             <p className="font-medium text-slate-700 dark:text-slate-300">
               Bogota Academic Center · SD BOPKRI Gondolayu
             </p>
-            <p>© {new Date().getFullYear()} Portal Layanan Internal & Sumber Daya Pendidikan</p>
+            <p className="text-center sm:text-right">
+              © {new Date().getFullYear()} Portal Layanan Internal · Developer: <span className="font-semibold text-slate-700 dark:text-slate-300">MrBenrabas</span> (087716443331)
+            </p>
           </div>
         </footer>
 
