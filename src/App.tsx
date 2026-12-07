@@ -61,8 +61,8 @@ const RESOURCES: ResourceItem[] = [
   },
   {
     id: 'sibogo',
-    title: 'Sistem Informasi dan Administrasi Bogota',
-    description: 'Portal resmi pembayaran administrasi siswa dan penggajian GTK.',
+    title: 'SIABOGO',
+    description: 'Portal administrasi keuangan siswa dan GTK.',
     url: 'https://siabogo.vercel.app/',
     domainLabel: 'siabogo.vercel.app',
     category: 'portal',
@@ -73,8 +73,8 @@ const RESOURCES: ResourceItem[] = [
   },
   {
     id: 'arsipbogo',
-    title: 'Unggah Dokumen',
-    description: 'Platform terpadu bagi guru, Kepala Sekolah, dan TU untuk mengelola arsip dan perangkat ajar.',
+    title: 'ARSIPBOGO',
+    description: 'Kelola dokumen dan refleksi digital bagi GTK BOGOTA.',
     url: 'https://arsipbogo.vercel.app/',
     domainLabel: 'arsipbogo.vercel.app',
     category: 'portal',
@@ -85,8 +85,8 @@ const RESOURCES: ResourceItem[] = [
   },
   {
     id: 'prebogo',
-    title: 'Presensi Guru & Pegawai',
-    description: 'Pencatatan kehadiran harian, pengajuan izin, cuti, dan rekapitulasi staf.',
+    title: 'PREBOGO',
+    description: 'Portal presensi online bagi GTK BOGOTA.',
     url: 'https://prebogo.vercel.app',
     domainLabel: 'prebogo.vercel.app',
     category: 'kepegawaian',
@@ -163,8 +163,8 @@ const RESOURCES: ResourceItem[] = [
   },
   {
     id: 'kainpel',
-    title: 'Kainpel',
-    description: 'Pemantauan Penerapan Nilai-Nilai Kebopkrian kolaborasi orang tua dan guru.',
+    title: 'KAINPEL',
+    description: 'Portal nilai kebopkrian kolaborasi guru dan orangtua.',
     url: 'https://kainpel.vercel.app',
     domainLabel: 'kainpel.vercel.app',
     category: 'perencanaan',
