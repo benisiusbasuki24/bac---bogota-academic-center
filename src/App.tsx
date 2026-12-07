@@ -25,7 +25,6 @@ import {
   Sun,
   Users,
   X,
-  Info,
   BookOpen
 } from 'lucide-react';
 
@@ -432,47 +431,9 @@ export default function App() {
           id="top"
           className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            {/* Kartu Informasi Tentang Aplikasi Ini */}
-            <section className="lg:col-span-6 bg-white dark:bg-[#111827] rounded-3xl border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 space-y-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60 flex items-center justify-center shrink-0">
-                  <Info className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    SD BOPKRI Gondolayu
-                  </span>
-                  <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900 dark:text-white">
-                    Tentang Aplikasi Ini
-                  </h2>
-                </div>
-              </div>
-
-              <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                <p>
-                  <strong>Bogota Academic Center</strong> adalah portal layanan digital terpadu yang dirancang khusus untuk mendukung pendidik, tenaga kependidikan, dan orang tua siswa SD BOPKRI Gondolayu.
-                </p>
-                <p>
-                  Portal ini mengintegrasikan berbagai platform penting dalam satu beranda yang aman dan mudah diakses secara real-time—mulai dari sistem informasi akademik, presensi harian, pengarsipan dokumen, hingga pemantauan nilai-nilai Kebopkrian.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-2 gap-4 text-xs">
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">Tahun Ajaran</p>
-                  <p className="text-slate-500 dark:text-slate-400 mt-0.5">2026/2027 Semester Ganjil</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">Keamanan Sistem</p>
-                  <p className="text-slate-500 dark:text-slate-400 mt-0.5">Terverifikasi & Terpusat</p>
-                </div>
-              </div>
-            </section>
-
+          <div className="max-w-3xl mx-auto">
             {/* Kartu Akses Cepat */}
-            <section className="lg:col-span-6 bg-white dark:bg-[#111827] rounded-3xl border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 space-y-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+            <section className="bg-white dark:bg-[#111827] rounded-3xl border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 space-y-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
