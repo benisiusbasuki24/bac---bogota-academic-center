@@ -66,7 +66,7 @@ const RESOURCES: ResourceItem[] = [
     url: 'https://siabogo.vercel.app/',
     domainLabel: 'siabogo.vercel.app',
     category: 'portal',
-    categoryLabel: 'Sistem Akademik',
+    categoryLabel: 'Sistem Administrasi & Keuangan',
     iconKey: 'LayoutGrid',
     tintClass: 'bg-blue-50 text-blue-700 border-blue-200/70 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60',
     isExternal: true,
@@ -196,7 +196,7 @@ const RESOURCES: ResourceItem[] = [
   },
 ];
 
-const QUICK_ACCESS_IDS = ['arsipbogo', 'kainpel', 'prebogo', 'sibogo'];
+const QUICK_ACCESS_IDS = ['prebogo', 'sibogo', 'kainpel', 'arsipbogo'];
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -463,7 +463,7 @@ export default function App() {
                         onClick={() => setActiveFrameResource(item)}
                         className="flex-1 text-left min-w-0 space-y-1 focus:outline-none"
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
                             {item.title}
                           </span>
