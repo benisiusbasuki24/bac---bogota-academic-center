@@ -62,8 +62,8 @@ const RESOURCES: ResourceItem[] = [
   },
   {
     id: 'sibogo',
-    title: 'Sistem Informasi Bogota',
-    description: 'Pusat data akademik terpadu untuk pengelolaan nilai dan administrasi siswa.',
+    title: 'Sistem Informasi dan Administrasi Bogota',
+    description: 'Portal resmi pembayaran administrasi siswa dan penggajian GTK.',
     url: 'https://siabogo.vercel.app/',
     domainLabel: 'siabogo.vercel.app',
     category: 'portal',
