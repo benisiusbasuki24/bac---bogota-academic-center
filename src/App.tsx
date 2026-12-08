@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   ArrowUpRight,
-  Bookmark,
+  BookOpen,
   Calendar,
   Check,
   ChevronDown,
@@ -19,13 +19,14 @@ import {
   LayoutGrid,
   Menu,
   Moon,
+  School,
   ShieldCheck,
   Smartphone,
   Sparkles,
   Sun,
+  UploadCloud,
   Users,
   X,
-  BookOpen
 } from 'lucide-react';
 
 interface ResourceItem {
@@ -56,7 +57,8 @@ const RESOURCES: ResourceItem[] = [
     category: 'portal',
     categoryLabel: 'Portal Resmi',
     iconKey: 'Globe',
-    tintClass: 'bg-sky-50 text-sky-700 border-sky-200/70 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
+    tintClass:
+      'bg-sky-50 text-sky-700 border-sky-200/70 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
     isExternal: true,
   },
   {
@@ -68,7 +70,8 @@ const RESOURCES: ResourceItem[] = [
     category: 'portal',
     categoryLabel: 'Sistem Administrasi & Keuangan',
     iconKey: 'LayoutGrid',
-    tintClass: 'bg-blue-50 text-blue-700 border-blue-200/70 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60',
+    tintClass:
+      'bg-blue-50 text-blue-700 border-blue-200/70 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60',
     isExternal: true,
   },
   {
@@ -80,7 +83,8 @@ const RESOURCES: ResourceItem[] = [
     category: 'portal',
     categoryLabel: 'Arsip & Dokumen',
     iconKey: 'UploadCloud',
-    tintClass: 'bg-violet-50 text-violet-700 border-violet-200/70 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60',
+    tintClass:
+      'bg-violet-50 text-violet-700 border-violet-200/70 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60',
     isExternal: true,
   },
   {
@@ -92,7 +96,8 @@ const RESOURCES: ResourceItem[] = [
     category: 'kepegawaian',
     categoryLabel: 'Kepegawaian',
     iconKey: 'Users',
-    tintClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
+    tintClass:
+      'bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
     isExternal: true,
   },
   {
@@ -104,10 +109,12 @@ const RESOURCES: ResourceItem[] = [
     category: 'kepegawaian',
     categoryLabel: 'Kepegawaian',
     iconKey: 'ShieldCheck',
-    tintClass: 'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
+    tintClass:
+      'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
     isExternal: false,
     details: {
-      summary: 'Panduan administratif penyusunan dan pelaporan kinerja berkala bagi seluruh pendidik dan tenaga kependidikan.',
+      summary:
+        'Panduan administratif penyusunan dan pelaporan kinerja berkala bagi seluruh pendidik dan tenaga kependidikan.',
       highlights: [
         'Alur pengisian Rencana Hasil Kerja (RHK) bulanan',
         'Daftar bukti dukung observasi kelas dan pengembangan kompetensi',
@@ -125,7 +132,8 @@ const RESOURCES: ResourceItem[] = [
     category: 'kurikulum',
     categoryLabel: 'Kurikulum & Evaluasi',
     iconKey: 'Sparkles',
-    tintClass: 'bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
+    tintClass:
+      'bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
     isExternal: true,
   },
   {
@@ -137,10 +145,12 @@ const RESOURCES: ResourceItem[] = [
     category: 'kurikulum',
     categoryLabel: 'Kurikulum & Evaluasi',
     iconKey: 'BookOpen',
-    tintClass: 'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
+    tintClass:
+      'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
     isExternal: false,
     details: {
-      summary: 'Dokumentasi perangkat ajar terstruktur yang disiapkan untuk mendukung perencanaan pembelajaran di setiap tingkat kelas.',
+      summary:
+        'Dokumentasi perangkat ajar terstruktur yang disiapkan untuk mendukung perencanaan pembelajaran di setiap tingkat kelas.',
       highlights: [
         'Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) terbaru',
         'Template Modul Ajar & RPP terdiferensiasi',
@@ -158,7 +168,8 @@ const RESOURCES: ResourceItem[] = [
     category: 'perencanaan',
     categoryLabel: 'Perencanaan & Karakter',
     iconKey: 'FileText',
-    tintClass: 'bg-indigo-50 text-indigo-700 border-indigo-200/70 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60',
+    tintClass:
+      'bg-indigo-50 text-indigo-700 border-indigo-200/70 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60',
     isExternal: true,
   },
   {
@@ -170,7 +181,8 @@ const RESOURCES: ResourceItem[] = [
     category: 'perencanaan',
     categoryLabel: 'Perencanaan & Karakter',
     iconKey: 'HeartHandshake',
-    tintClass: 'bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60',
+    tintClass:
+      'bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60',
     isExternal: true,
   },
   {
@@ -182,10 +194,12 @@ const RESOURCES: ResourceItem[] = [
     category: 'perencanaan',
     categoryLabel: 'Perencanaan & Karakter',
     iconKey: 'Calendar',
-    tintClass: 'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
+    tintClass:
+      'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
     isExternal: false,
     details: {
-      summary: 'Rujukan jadwal operasional pendidikan tahun ajaran 2026/2027 untuk guru, pegawai, dan wali murid.',
+      summary:
+        'Rujukan jadwal operasional pendidikan tahun ajaran 2026/2027 untuk guru, pegawai, dan wali murid.',
       highlights: [
         'Penilaian Akhir Semester Ganjil: 1 – 12 Desember 2026',
         'Pembagian Rapor Semester Ganjil: 19 Desember 2026',
@@ -213,6 +227,7 @@ export default function App() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -234,8 +249,20 @@ export default function App() {
         setOpenDropdown(null);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setSelectedInternal(null);
+        setActiveFrameResource(null);
+        setMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleCopyUrl = async (item: ResourceItem, e: React.MouseEvent) => {
@@ -260,9 +287,37 @@ export default function App() {
     }
   };
 
-  const quickLaunchItems = QUICK_ACCESS_IDS.map((id) => RESOURCES.find((r) => r.id === id)).filter(
-    Boolean
-  ) as ResourceItem[];
+  const renderIcon = (key: string) => {
+    const cls = 'w-4 h-4';
+    switch (key) {
+      case 'Globe':
+        return <Globe className={cls} />;
+      case 'LayoutGrid':
+        return <LayoutGrid className={cls} />;
+      case 'UploadCloud':
+        return <UploadCloud className={cls} />;
+      case 'Users':
+        return <Users className={cls} />;
+      case 'ShieldCheck':
+        return <ShieldCheck className={cls} />;
+      case 'Sparkles':
+        return <Sparkles className={cls} />;
+      case 'BookOpen':
+        return <BookOpen className={cls} />;
+      case 'FileText':
+        return <FileText className={cls} />;
+      case 'HeartHandshake':
+        return <HeartHandshake className={cls} />;
+      case 'Calendar':
+        return <Calendar className={cls} />;
+      default:
+        return <Globe className={cls} />;
+    }
+  };
+
+  const quickLaunchItems = QUICK_ACCESS_IDS.map((id) =>
+    RESOURCES.find((r) => r.id === id)
+  ).filter(Boolean) as ResourceItem[];
 
   const categories = [
     { key: 'portal', label: 'Portal & Utama' },
@@ -273,11 +328,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F7F8FA] dark:bg-[#090D16] text-slate-900 dark:text-slate-100 transition-colors duration-150 pb-16 md:pb-0">
+      <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#090D16] text-[#0F172A] dark:text-slate-100 transition-colors duration-150">
         {/* Top Bar */}
-        <header ref={dropdownRef} className="sticky top-0 z-40 h-14 md:h-16 bg-[#F7F8FA]/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
-            {/* Brand */}
+        <header
+          ref={dropdownRef}
+          className="sticky top-0 z-40 h-14 md:h-16 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+            {/* Zone 1: Brand Wordmark */}
             <a
               href="#top"
               className="font-[family-name:var(--font-display)] text-base sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
@@ -285,14 +343,14 @@ export default function App() {
               Bogota Academic Center
             </a>
 
-            {/* Navbar Menu with Dropdown Categories */}
+            {/* Zone 2: Single-Line Categorized Dropdowns */}
             <nav
               aria-label="Navigasi Utama"
               className="hidden md:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400"
             >
               <a
                 href="#top"
-                className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap shrink-0"
+                className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap shrink-0"
               >
                 Beranda
               </a>
@@ -307,8 +365,8 @@ export default function App() {
                       onClick={() => setOpenDropdown(isOpen ? null : cat.key)}
                       className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                         isOpen
-                          ? 'bg-slate-200/70 dark:bg-slate-800 text-slate-900 dark:text-white'
-                          : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60'
+                          ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
+                          : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
                       }`}
                     >
                       <span>{cat.label}</span>
@@ -320,16 +378,16 @@ export default function App() {
                     </button>
 
                     {isOpen && (
-                      <div className="absolute top-full left-0 mt-1.5 w-64 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl py-2 z-50 animate-fadeIn">
+                      <div className="absolute top-full left-0 mt-1.5 w-72 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl py-2 z-50">
                         {catItems.map((item) => (
                           <button
                             key={item.id}
                             type="button"
                             onClick={() => handleItemClick(item)}
-                            className="w-full text-left px-4 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-between gap-3 group"
+                            className="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-between gap-3 group"
                           >
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 truncate transition-colors">
+                              <p className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-[#0B4F3C] dark:group-hover:text-emerald-400 truncate transition-colors">
                                 {item.title}
                               </p>
                               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -337,7 +395,7 @@ export default function App() {
                               </p>
                             </div>
                             {item.isExternal ? (
-                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover:text-blue-700 dark:group-hover:text-blue-400" />
+                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover:text-[#0B4F3C] dark:group-hover:text-emerald-400" />
                             ) : (
                               <BookOpen className="w-3.5 h-3.5 shrink-0 text-slate-400" />
                             )}
@@ -350,14 +408,14 @@ export default function App() {
               })}
             </nav>
 
-            {/* Actions */}
-            <div className="flex items-center gap-2">
+            {/* Zone 3: Actions */}
+            <div className="flex items-center gap-2 shrink-0">
               <PWAInstallHeaderBtn />
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
                 aria-label={darkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 transition-colors"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
               >
                 {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -366,7 +424,7 @@ export default function App() {
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
-                className="md:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+                className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -390,7 +448,7 @@ export default function App() {
                   setMobileMenuOpen(false);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800"
+                className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800"
               >
                 Beranda Utama
               </button>
@@ -426,96 +484,131 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Main Dashboard Content */}
+        {/* Main Landing Content (SIABOGO-inspired split institutional card) */}
         <main
           id="top"
-          className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8"
+          className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
         >
-          <div className="max-w-3xl mx-auto">
-            {/* Kartu Akses Cepat */}
-            <section className="bg-white dark:bg-[#111827] rounded-3xl border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 space-y-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
-                    <LayoutGrid className="w-5 h-5" />
+          <div className="w-full max-w-5xl bg-white dark:bg-[#111827] rounded-3xl border border-slate-200/90 dark:border-slate-800/90 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_44px_-16px_rgba(0,0,0,0.55)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Left Institutional Identity Panel */}
+            <section className="lg:col-span-5 bg-gradient-to-br from-[#0F2942] via-[#133857] to-[#0B4F3C] text-white p-8 sm:p-10 lg:p-12 flex flex-col items-center justify-center text-center">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-2.5 shadow-md ring-4 ring-white/15 flex items-center justify-center shrink-0 overflow-hidden">
+                {logoError ? (
+                  <div className="w-full h-full rounded-full bg-emerald-50 flex flex-col items-center justify-center text-[#0F2942]">
+                    <School className="w-10 h-10 text-emerald-700" />
+                    <span className="text-[11px] font-bold tracking-tight mt-1">SD BOGOTA</span>
                   </div>
-                  <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Navigasi Utama
-                    </span>
-                    <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900 dark:text-white">
-                      Akses Cepat
-                    </h2>
-                  </div>
+                ) : (
+                  <img
+                    src="/logo-bogota.png"
+                    alt="Logo SD BOPKRI Gondolayu Yogyakarta"
+                    referrerPolicy="no-referrer"
+                    onError={() => setLogoError(true)}
+                    className="w-full h-full object-contain"
+                  />
+                )}
+              </div>
+
+              <h1 className="mt-7 font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-semibold tracking-tight text-white [text-wrap:balance]">
+                Bogota Academic Center
+              </h1>
+              <p className="mt-2 text-sm font-medium tracking-wide text-emerald-100">
+                SD BOPKRI Gondolayu Yogyakarta
+              </p>
+              <p className="mt-3 text-xs text-slate-200/85 max-w-xs leading-relaxed">
+                Portal layanan digital terpadu untuk presensi, administrasi keuangan, kolaborasi karakter, dan pengarsipan dokumen sekolah.
+              </p>
+            </section>
+
+            {/* Right Quick Access Panel */}
+            <section className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
+              <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800/80">
+                <div>
+                  <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                    Akses Cepat
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    Pilih layanan utama di bawah untuk membuka langsung di dalam portal.
+                  </p>
                 </div>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                  {quickLaunchItems.length} Layanan
+                <span className="text-xs font-medium text-slate-400 dark:text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+                  {quickLaunchItems.length} layanan
                 </span>
               </div>
 
-              <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {quickLaunchItems.map((item) => {
                   const isCopied = copiedId === item.id;
                   return (
-                    <div key={item.id} className="py-4 first:pt-0 last:pb-0 flex items-center justify-between gap-4 group">
-                      <button
-                        type="button"
-                        onClick={() => setActiveFrameResource(item)}
-                        className="flex-1 text-left min-w-0 space-y-1 focus:outline-none"
-                      >
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
-                            {item.title}
-                          </span>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                            {item.categoryLabel}
+                    <div
+                      key={item.id}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveFrameResource(item)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveFrameResource(item);
+                        }
+                      }}
+                      className="group relative rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-[#F8FAFC]/70 dark:bg-[#0B1120]/60 hover:bg-white dark:hover:bg-[#151E30] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm p-4 transition-all duration-150 cursor-pointer flex flex-col justify-between gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:focus-visible:ring-emerald-400"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div
+                          className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.tintClass}`}
+                        >
+                          {renderIcon(item.iconKey)}
+                        </div>
+
+                        <div className="flex items-center gap-0.5">
+                          <button
+                            type="button"
+                            onClick={(e) => handleCopyUrl(item, e)}
+                            aria-label={`Salin tautan ${item.title}`}
+                            title={isCopied ? 'Tautan tersalin' : 'Salin tautan'}
+                            className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+                          >
+                            {isCopied ? (
+                              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                          <span className="min-h-[32px] min-w-[28px] flex items-center justify-center text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                            <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1 leading-relaxed">
+                      </div>
+
+                      <div className="space-y-1">
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0B4F3C] dark:group-hover:text-emerald-400 transition-colors">
+                          {item.title}
+                        </h3>
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          {item.categoryLabel}
+                        </p>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 pt-0.5">
                           {item.description}
                         </p>
-                      </button>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={(e) => handleCopyUrl(item, e)}
-                          aria-label={`Salin tautan ${item.title}`}
-                          title={isCopied ? 'Tautan tersalin' : 'Salin tautan'}
-                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                        >
-                          {isCopied ? (
-                            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                          ) : (
-                            <Copy className="w-4 h-4" />
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActiveFrameResource(item)}
-                          className="min-h-[36px] px-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors flex items-center gap-1.5"
-                        >
-                          <span>Buka</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
                       </div>
                     </div>
                   );
                 })}
               </div>
             </section>
-
           </div>
         </main>
 
         {/* Footer */}
-        <footer className="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 py-6 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <footer className="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 py-5 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <p className="font-medium text-slate-700 dark:text-slate-300">
               Bogota Academic Center · SD BOPKRI Gondolayu
             </p>
             <p className="text-center sm:text-right">
-              © {new Date().getFullYear()} Portal Layanan Internal · Developer: <span className="font-semibold text-slate-700 dark:text-slate-300">MrBenrabas</span> (087716443331)
+              © {new Date().getFullYear()} Portal Layanan Internal · Developer:{' '}
+              <span className="font-semibold text-slate-700 dark:text-slate-300">MrBenrabas</span>{' '}
+              (087716443331)
             </p>
           </div>
         </footer>
@@ -548,7 +641,7 @@ export default function App() {
                     <div
                       className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${activeFrameResource.tintClass}`}
                     >
-                      <Globe className="w-5 h-5" />
+                      {renderIcon(activeFrameResource.iconKey)}
                     </div>
                     <div className="min-w-0">
                       <h3
@@ -568,7 +661,7 @@ export default function App() {
                       href={activeFrameResource.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
                     >
                       <span>Buka Tab Baru</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
