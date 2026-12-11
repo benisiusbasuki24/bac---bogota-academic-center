@@ -15,6 +15,7 @@ import {
   Download,
   FileText,
   Globe,
+  GraduationCap,
   HeartHandshake,
   LayoutGrid,
   Menu,
@@ -137,6 +138,19 @@ const RESOURCES: ResourceItem[] = [
     isExternal: true,
   },
   {
+    id: 'exambogo',
+    title: 'EXAMBOGO',
+    description: 'Portal Ujian Online untuk murid SD BOPKRI Gondolayu.',
+    url: 'https://exambogo.vercel.app/',
+    domainLabel: 'exambogo.vercel.app',
+    category: 'kurikulum',
+    categoryLabel: 'Evaluasi & Ujian',
+    iconKey: 'GraduationCap',
+    tintClass:
+      'bg-cyan-50 text-cyan-700 border-cyan-200/70 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800/60',
+    isExternal: true,
+  },
+  {
     id: 'kurikulum-merdeka',
     title: 'Pusat Kurikulum & Modul Ajar',
     description: 'Referensi Capaian Pembelajaran (CP) dan perangkat ajar lintas fase.',
@@ -187,12 +201,12 @@ const RESOURCES: ResourceItem[] = [
   },
   {
     id: 'kalender-pendidikan',
-    title: 'Kalender Akademik 2026/2027',
-    description: 'Jadwal hari efektif belajar dan agenda kegiatan sekolah.',
+    title: 'KALDIK',
+    description: 'Kalender pendidikan dan jadwal akademik resmi SD BOPKRI Gondolayu 2026/2027.',
     url: '#kalender',
     domainLabel: 'Agenda Resmi',
     category: 'perencanaan',
-    categoryLabel: 'Perencanaan & Karakter',
+    categoryLabel: 'Kalender Akademik',
     iconKey: 'Calendar',
     tintClass:
       'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
@@ -210,7 +224,14 @@ const RESOURCES: ResourceItem[] = [
   },
 ];
 
-const QUICK_ACCESS_IDS = ['prebogo', 'sibogo', 'kainpel', 'arsipbogo'];
+const QUICK_ACCESS_IDS = [
+  'prebogo',
+  'sibogo',
+  'kainpel',
+  'arsipbogo',
+  'kalender-pendidikan',
+  'exambogo',
+];
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -292,6 +313,8 @@ export default function App() {
     switch (key) {
       case 'Globe':
         return <Globe className={cls} />;
+      case 'GraduationCap':
+        return <GraduationCap className={cls} />;
       case 'LayoutGrid':
         return <LayoutGrid className={cls} />;
       case 'UploadCloud':
@@ -544,11 +567,11 @@ export default function App() {
                       key={item.id}
                       role="button"
                       tabIndex={0}
-                      onClick={() => setActiveFrameResource(item)}
+                      onClick={() => handleItemClick(item)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setActiveFrameResource(item);
+                          handleItemClick(item);
                         }
                       }}
                       className="group relative rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-[#F8FAFC]/70 dark:bg-[#0B1120]/60 hover:bg-white dark:hover:bg-[#151E30] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm p-4 transition-all duration-150 cursor-pointer flex flex-col justify-between gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:focus-visible:ring-emerald-400"
@@ -561,21 +584,27 @@ export default function App() {
                         </div>
 
                         <div className="flex items-center gap-0.5">
-                          <button
-                            type="button"
-                            onClick={(e) => handleCopyUrl(item, e)}
-                            aria-label={`Salin tautan ${item.title}`}
-                            title={isCopied ? 'Tautan tersalin' : 'Salin tautan'}
-                            className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
-                          >
-                            {isCopied ? (
-                              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                            ) : (
-                              <Copy className="w-3.5 h-3.5" />
-                            )}
-                          </button>
+                          {item.isExternal && (
+                            <button
+                              type="button"
+                              onClick={(e) => handleCopyUrl(item, e)}
+                              aria-label={`Salin tautan ${item.title}`}
+                              title={isCopied ? 'Tautan tersalin' : 'Salin tautan'}
+                              className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+                            >
+                              {isCopied ? (
+                                <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          )}
                           <span className="min-h-[32px] min-w-[28px] flex items-center justify-center text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                            <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            {item.isExternal ? (
+                              <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            ) : (
+                              <BookOpen className="w-4 h-4" />
+                            )}
                           </span>
                         </div>
                       </div>
