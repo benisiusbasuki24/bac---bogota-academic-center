@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -357,11 +358,11 @@ export default function App() {
           ref={dropdownRef}
           className="sticky top-0 z-40 h-14 md:h-16 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+          <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-2 sm:gap-4">
             {/* Zone 1: Brand Wordmark */}
             <a
               href="#top"
-              className="font-[family-name:var(--font-display)] text-base sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+              className="font-[family-name:var(--font-display)] text-[15px] sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-white truncate min-w-0"
             >
               Bogota Academic Center
             </a>
@@ -432,7 +433,7 @@ export default function App() {
             </nav>
 
             {/* Zone 3: Actions */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <PWAInstallHeaderBtn />
               <button
                 type="button"
@@ -813,10 +814,19 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 function PWAInstallHeaderBtn() {
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(() => {
+    if (typeof window !== 'undefined' && window.__deferredPWAPrompt) {
+      return window.__deferredPWAPrompt as BeforeInstallPromptEvent;
+    }
+    return null;
+  });
   const [isInstalled, setIsInstalled] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
-  const [showIOSModal, setShowIOSModal] = useState(false);
+  const [deviceInfo, setDeviceInfo] = useState({
+    isIOS: false,
+    isAndroid: false,
+    isInAppBrowser: false,
+  });
+  const [showGuideModal, setShowGuideModal] = useState(false);
 
   useEffect(() => {
     const isStandalone =
@@ -824,17 +834,34 @@ function PWAInstallHeaderBtn() {
       (window.navigator as unknown as { standalone?: boolean }).standalone === true;
     setIsInstalled(isStandalone);
 
-    const isIOSDevice = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
-    setIsIOS(isIOSDevice);
+    const ua = window.navigator.userAgent.toLowerCase();
+    const isIOSDevice =
+      /iphone|ipad|ipod/.test(ua) ||
+      (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+    const isAndroidDevice = /android/.test(ua);
+    const isInApp = /whatsapp|instagram|fbav|fban|line|tiktok|micromessenger|\bwv\b/.test(ua);
+
+    setDeviceInfo({
+      isIOS: isIOSDevice,
+      isAndroid: isAndroidDevice,
+      isInAppBrowser: isInApp,
+    });
+
+    if (window.__deferredPWAPrompt) {
+      setDeferredPrompt(window.__deferredPWAPrompt as BeforeInstallPromptEvent);
+    }
 
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
+      window.__deferredPWAPrompt = e;
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
 
     const handleAppInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
+      window.__deferredPWAPrompt = null;
+      setShowGuideModal(false);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
@@ -847,69 +874,122 @@ function PWAInstallHeaderBtn() {
 
   if (isInstalled) return null;
 
-  if (deferredPrompt) {
-    return (
-      <button
-        type="button"
-        onClick={async () => {
-          if (!deferredPrompt) return;
-          await deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
-          if (outcome === 'accepted') {
-            setIsInstalled(true);
-            setDeferredPrompt(null);
-          }
-        }}
-        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 transition-colors"
-      >
-        <Download className="w-3.5 h-3.5" />
-        Install
-      </button>
-    );
-  }
+  const handleInstallClick = async () => {
+    if (deferredPrompt) {
+      try {
+        await deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          setIsInstalled(true);
+          setDeferredPrompt(null);
+          window.__deferredPWAPrompt = null;
+        }
+        return;
+      } catch {
+        // Fallback to manual instructions if prompt throws
+      }
+    }
+    setShowGuideModal(true);
+  };
 
-  if (isIOS) {
-    return (
-      <>
-        <button
-          type="button"
-          onClick={() => setShowIOSModal(true)}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 transition-colors"
-        >
-          <Smartphone className="w-3.5 h-3.5" />
-          Install iOS
-        </button>
-
-        {showIOSModal && (
+  const modalContent =
+    showGuideModal && typeof document !== 'undefined'
+      ? createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
-            onClick={() => setShowIOSModal(false)}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4"
+            onClick={() => setShowGuideModal(false)}
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pwa-guide-title"
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-[#111827] rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl border border-slate-200 dark:border-slate-800"
+              className="bg-white dark:bg-[#111827] rounded-t-2xl sm:rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl border border-slate-200 dark:border-slate-800"
             >
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                Install di iPhone / iPad
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                1. Ketuk tombol <strong>Share</strong> di Safari.
-                <br />
-                2. Pilih <strong>Add to Home Screen</strong>.
-              </p>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-[#0B4F3C] dark:text-emerald-400 shrink-0">
+                    <Smartphone className="w-4 h-4" />
+                  </div>
+                  <h3
+                    id="pwa-guide-title"
+                    className="text-base font-semibold text-slate-900 dark:text-white"
+                  >
+                    Install Aplikasi di HP
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowGuideModal(false)}
+                  aria-label="Tutup panduan install"
+                  className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {deviceInfo.isInAppBrowser ? (
+                <div className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
+                  <p>
+                    Tautan sedang dibuka di browser dalam aplikasi (seperti WhatsApp/Instagram) yang belum mendukung tombol instalasi langsung.
+                  </p>
+                  <p>
+                    1. Ketuk menu <strong>⋮</strong> atau ikon <strong>Buka di Browser</strong>.
+                    <br />
+                    2. Pilih <strong>Buka di Chrome</strong> (Android) atau <strong>Safari</strong> (iPhone).
+                    <br />
+                    3. Ketuk tombol <strong>Install</strong> di bagian atas halaman.
+                  </p>
+                </div>
+              ) : deviceInfo.isIOS ? (
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  1. Pastikan halaman dibuka melalui browser <strong>Safari</strong>.
+                  <br />
+                  2. Ketuk tombol <strong>Share</strong> (ikon kotak panah ke atas) di bawah layar.
+                  <br />
+                  3. Pilih <strong>Add to Home Screen</strong> (Tambahkan ke Layar Utama), lalu ketuk <strong>Add</strong>.
+                </p>
+              ) : deviceInfo.isAndroid ? (
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  1. Pastikan menggunakan browser <strong>Google Chrome</strong> atau <strong>Edge</strong>.
+                  <br />
+                  2. Ketuk menu <strong>⋮</strong> di pojok kanan atas browser.
+                  <br />
+                  3. Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Install aplikasi</strong>.
+                </p>
+              ) : (
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  1. Buka menu browser (<strong>⋮</strong>) di pojok kanan atas atau klik ikon instalasi di sebelah kanan bilah alamat.
+                  <br />
+                  2. Pilih <strong>Install Bogota Academic Center</strong>.
+                </p>
+              )}
+
               <button
                 type="button"
-                onClick={() => setShowIOSModal(false)}
-                className="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                onClick={() => setShowGuideModal(false)}
+                className="w-full py-2.5 rounded-xl bg-[#0B4F3C] hover:bg-[#093e2f] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-xs font-semibold text-white transition-colors"
               >
-                Tutup
+                Mengerti
               </button>
             </div>
-          </div>
-        )}
-      </>
-    );
-  }
+          </div>,
+          document.body
+        )
+      : null;
 
-  return null;
+  return (
+    <>
+      <button
+        type="button"
+        onClick={handleInstallClick}
+        aria-label="Install Aplikasi Bogota Academic Center"
+        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#0B4F3C] hover:bg-[#093e2f] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-xs font-medium text-white shadow-xs whitespace-nowrap shrink-0 transition-colors"
+      >
+        <Download className="w-3.5 h-3.5 shrink-0" />
+        <span>Install</span>
+      </button>
+      {modalContent}
+    </>
+  );
 }
