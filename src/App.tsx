@@ -18,6 +18,7 @@ import {
   Globe,
   GraduationCap,
   HeartHandshake,
+  Laptop,
   LayoutGrid,
   Menu,
   Moon,
@@ -152,6 +153,19 @@ const RESOURCES: ResourceItem[] = [
     isExternal: true,
   },
   {
+    id: 'bogotaclass',
+    title: 'BOGOTACLASS',
+    description: 'Portal belajar online, akses nilai & pengumpulan tugas murid BOGOTA.',
+    url: 'https://bogotaclass.vercel.app/',
+    domainLabel: 'bogotaclass.vercel.app',
+    category: 'kurikulum',
+    categoryLabel: 'Pembelajaran Digital',
+    iconKey: 'Laptop',
+    tintClass:
+      'bg-teal-50 text-teal-700 border-teal-200/70 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60',
+    isExternal: true,
+  },
+  {
     id: 'kurikulum-merdeka',
     title: 'Pusat Kurikulum & Modul Ajar',
     description: 'Referensi Capaian Pembelajaran (CP) dan perangkat ajar lintas fase.',
@@ -232,6 +246,7 @@ const QUICK_ACCESS_IDS = [
   'arsipbogo',
   'kalender-pendidikan',
   'exambogo',
+  'bogotaclass',
 ];
 
 export default function App() {
@@ -316,6 +331,8 @@ export default function App() {
         return <Globe className={cls} />;
       case 'GraduationCap':
         return <GraduationCap className={cls} />;
+      case 'Laptop':
+        return <Laptop className={cls} />;
       case 'LayoutGrid':
         return <LayoutGrid className={cls} />;
       case 'UploadCloud':
