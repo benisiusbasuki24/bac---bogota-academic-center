@@ -564,15 +564,10 @@ export default function App() {
 
             {/* Right Quick Access Panel */}
             <section className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
-              <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800/80">
-                <div>
-                  <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
-                    Akses Cepat
-                  </h2>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    Pilih layanan utama di bawah untuk membuka langsung di dalam portal.
-                  </p>
-                </div>
+              <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+                <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                  Akses Cepat
+                </h2>
                 <span className="text-xs font-medium text-slate-400 dark:text-slate-500 tabular-nums whitespace-nowrap shrink-0">
                   {quickLaunchItems.length} layanan
                 </span>
