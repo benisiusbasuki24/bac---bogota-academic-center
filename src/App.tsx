@@ -7,6 +7,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
+  Activity,
   ArrowUpRight,
   BookOpen,
   Calendar,
@@ -14,6 +15,7 @@ import {
   ChevronDown,
   Copy,
   Download,
+  Eye,
   FileText,
   Globe,
   GraduationCap,
@@ -379,7 +381,7 @@ export default function App() {
             {/* Zone 1: Brand Wordmark */}
             <a
               href="#top"
-              className="font-[family-name:var(--font-display)] text-[15px] sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-white truncate min-w-0"
+              className="font-[family-name:var(--font-display)] text-sm sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-white truncate min-w-0"
             >
               Bogota Academic Center
             </a>
@@ -387,7 +389,7 @@ export default function App() {
             {/* Zone 2: Single-Line Categorized Dropdowns */}
             <nav
               aria-label="Navigasi Utama"
-              className="hidden md:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400"
+              className="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400"
             >
               <a
                 href="#top"
@@ -451,12 +453,13 @@ export default function App() {
 
             {/* Zone 3: Actions */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <RealtimeVisitorStats />
               <PWAInstallHeaderBtn />
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
                 aria-label={darkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
+                className="min-h-[36px] min-w-[36px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
               >
                 {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -465,7 +468,7 @@ export default function App() {
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
-                className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -481,7 +484,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.16 }}
-              className="md:hidden fixed inset-x-0 top-14 z-30 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xl px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto"
+              className="lg:hidden fixed inset-x-0 top-14 md:top-16 z-30 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xl px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto"
             >
               <button
                 type="button"
@@ -1010,3 +1013,206 @@ function PWAInstallHeaderBtn() {
     </>
   );
 }
+
+interface VisitorStatsData {
+  onlineCount: number;
+  todayVisits: number;
+  totalVisits: number;
+  updatedAt?: string;
+}
+
+function getOrCreateStorageId(storage: Storage, key: string, prefix: string): string {
+  try {
+    const existing = storage.getItem(key);
+    if (existing && /^[a-zA-Z0-9_-]{4,64}$/.test(existing)) {
+      return existing;
+    }
+    const generated =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? `${prefix}_${crypto.randomUUID().replace(/-/g, '').slice(0, 20)}`
+        : `${prefix}_${Math.random().toString(36).slice(2, 14)}${Date.now().toString(36)}`;
+    storage.setItem(key, generated);
+    return generated;
+  } catch {
+    return `${prefix}_${Math.random().toString(36).slice(2, 14)}`;
+  }
+}
+
+function RealtimeVisitorStats() {
+  const [stats, setStats] = useState<VisitorStatsData>({
+    onlineCount: 1,
+    todayVisits: 1,
+    totalVisits: 1,
+  });
+  const [isConnected, setIsConnected] = useState(false);
+  const [openDetails, setOpenDetails] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpenDetails(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDetails(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  useEffect(() => {
+    const visitorId = getOrCreateStorageId(window.localStorage, 'bogota_visitor_id', 'vis');
+    const tabId = getOrCreateStorageId(window.sessionStorage, 'bogota_tab_id', 'tab');
+
+    let isMounted = true;
+    let eventSource: EventSource | null = null;
+
+    fetch('/api/visitors/stats', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: VisitorStatsData | null) => {
+        if (isMounted && data && typeof data.onlineCount === 'number') {
+          setStats(data);
+        }
+      })
+      .catch(() => {
+        // Initial fetch fallback handled by SSE
+      });
+
+    const streamUrl = `/api/visitors/stream?visitorId=${encodeURIComponent(
+      visitorId
+    )}&tabId=${encodeURIComponent(tabId)}`;
+    eventSource = new EventSource(streamUrl);
+
+    eventSource.addEventListener('stats', (event) => {
+      if (!isMounted) return;
+      try {
+        const parsed = JSON.parse((event as MessageEvent).data) as VisitorStatsData;
+        if (typeof parsed.onlineCount === 'number') {
+          setStats(parsed);
+          setIsConnected(true);
+        }
+      } catch {
+        // Ignore malformed SSE payload
+      }
+    });
+
+    eventSource.onopen = () => {
+      if (isMounted) setIsConnected(true);
+    };
+
+    eventSource.onerror = () => {
+      if (isMounted) setIsConnected(false);
+    };
+
+    const handleLeave = () => {
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(
+            '/api/visitors/leave',
+            new Blob([JSON.stringify({ tabId })], { type: 'text/plain' })
+          );
+        }
+      } catch {
+        // Ignore beacon errors
+      }
+    };
+
+    window.addEventListener('pagehide', handleLeave);
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener('pagehide', handleLeave);
+      eventSource?.close();
+      handleLeave();
+    };
+  }, []);
+
+  const formatNumber = (value: number) => new Intl.NumberFormat('id-ID').format(value);
+
+  return (
+    <div ref={containerRef} className="relative shrink-0">
+      <button
+        type="button"
+        onClick={() => setOpenDetails((prev) => !prev)}
+        aria-expanded={openDetails}
+        aria-label={`Statistik pengunjung: ${stats.onlineCount} online, ${stats.totalVisits} total kunjungan`}
+        title="Statistik Pengunjung Realtime"
+        className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/90 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0 transition-colors tabular-nums"
+      >
+        <span className="relative flex h-2 w-2 shrink-0">
+          {isConnected && (
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          )}
+          <span
+            className={`relative inline-flex rounded-full h-2 w-2 ${
+              isConnected ? 'bg-emerald-500' : 'bg-slate-400'
+            }`}
+          />
+        </span>
+        <Eye className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 hidden sm:block shrink-0" />
+        <span className="font-semibold text-slate-900 dark:text-white">
+          {formatNumber(stats.onlineCount)}
+        </span>
+        <span className="hidden sm:inline text-slate-500 dark:text-slate-400">online</span>
+        <span className="hidden md:inline text-slate-300 dark:text-slate-600">·</span>
+        <span className="hidden md:inline text-slate-600 dark:text-slate-300">
+          {formatNumber(stats.totalVisits)} kunjungan
+        </span>
+      </button>
+
+      {openDetails && (
+        <div className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-4 z-50 space-y-3">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-2">
+              <Activity className="w-4 h-4 text-[#0B4F3C] dark:text-emerald-400" />
+              <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                Statistik Pengunjung
+              </span>
+            </div>
+            <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
+                }`}
+              />
+              {isConnected ? 'Realtime' : 'Menghubungkan'}
+            </span>
+          </div>
+
+          <div className="space-y-2 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Sedang Online</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                {formatNumber(stats.onlineCount)} pengunjung
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Kunjungan Hari Ini</span>
+              <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
+                {formatNumber(stats.todayVisits)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Total Kunjungan</span>
+              <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
+                {formatNumber(stats.totalVisits)}
+              </span>
+            </div>
+          </div>
+
+          <p className="text-[11px] text-slate-400 dark:text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
+            Diperbarui otomatis secara langsung untuk semua pengunjung portal.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
