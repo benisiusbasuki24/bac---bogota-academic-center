@@ -242,13 +242,12 @@ const RESOURCES: ResourceItem[] = [
 ];
 
 const QUICK_ACCESS_IDS = [
-  'prebogo',
+  'bogotaclass',
   'sibogo',
   'kainpel',
+  'exambogo',
   'arsipbogo',
   'kalender-pendidikan',
-  'exambogo',
-  'bogotaclass',
 ];
 
 export default function App() {
