@@ -247,7 +247,6 @@ const QUICK_ACCESS_IDS = [
   'kainpel',
   'exambogo',
   'arsipbogo',
-  'kalender-pendidikan',
 ];
 
 export default function App() {
