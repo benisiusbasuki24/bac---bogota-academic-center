@@ -578,7 +578,7 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="mt-6 grid grid-cols-1 gap-3">
                 {quickLaunchItems.map((item) => {
                   const isCopied = copiedId === item.id;
                   return (
@@ -593,51 +593,53 @@ export default function App() {
                           handleItemClick(item);
                         }
                       }}
-                      className="group relative rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-[#F8FAFC]/70 dark:bg-[#0B1120]/60 hover:bg-white dark:hover:bg-[#151E30] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm p-4 transition-all duration-150 cursor-pointer flex flex-col justify-between gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:focus-visible:ring-emerald-400"
+                      className="group relative rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-[#F8FAFC]/70 dark:bg-[#0B1120]/60 hover:bg-white dark:hover:bg-[#151E30] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm px-4 py-3.5 transition-all duration-150 cursor-pointer flex items-center justify-between gap-3.5 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:focus-visible:ring-emerald-400"
                     >
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3.5 min-w-0 flex-1">
                         <div
-                          className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.tintClass}`}
+                          className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.tintClass}`}
                         >
                           {renderIcon(item.iconKey)}
                         </div>
 
-                        <div className="flex items-center gap-0.5">
-                          {item.isExternal && (
-                            <button
-                              type="button"
-                              onClick={(e) => handleCopyUrl(item, e)}
-                              aria-label={`Salin tautan ${item.title}`}
-                              title={isCopied ? 'Tautan tersalin' : 'Salin tautan'}
-                              className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
-                            >
-                              {isCopied ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                              ) : (
-                                <Copy className="w-3.5 h-3.5" />
-                              )}
-                            </button>
-                          )}
-                          <span className="min-h-[32px] min-w-[28px] flex items-center justify-center text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                            {item.isExternal ? (
-                              <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                            ) : (
-                              <BookOpen className="w-4 h-4" />
-                            )}
-                          </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                            <h3 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0B4F3C] dark:group-hover:text-emerald-400 transition-colors">
+                              {item.title}
+                            </h3>
+                            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                              · {item.categoryLabel}
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 sm:line-clamp-1 mt-0.5">
+                            {item.description}
+                          </p>
                         </div>
                       </div>
 
-                      <div className="space-y-1">
-                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0B4F3C] dark:group-hover:text-emerald-400 transition-colors">
-                          {item.title}
-                        </h3>
-                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
-                          {item.categoryLabel}
-                        </p>
-                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 pt-0.5">
-                          {item.description}
-                        </p>
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        {item.isExternal && (
+                          <button
+                            type="button"
+                            onClick={(e) => handleCopyUrl(item, e)}
+                            aria-label={`Salin tautan ${item.title}`}
+                            title={isCopied ? 'Tautan tersalin' : 'Salin tautan'}
+                            className="min-h-[34px] min-w-[34px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+                          >
+                            {isCopied ? (
+                              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        )}
+                        <span className="min-h-[34px] min-w-[28px] flex items-center justify-center text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                          {item.isExternal ? (
+                            <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          ) : (
+                            <BookOpen className="w-4 h-4" />
+                          )}
+                        </span>
                       </div>
                     </div>
                   );
