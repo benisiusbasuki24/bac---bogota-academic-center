@@ -3,7 +3,6 @@ import type { Request, Response } from 'express';
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 
 interface PersistedStats {
   totalVisits: number;
@@ -19,7 +18,10 @@ interface ActiveConnection {
   lastSeen: number;
 }
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT =
+  process.env.NGINX_PORT && process.env.PORT === process.env.NGINX_PORT
+    ? Number(process.env.DEFAULT_APP_PORT) || 3000
+    : Number(process.env.PORT) || Number(process.env.DEFAULT_APP_PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const STATS_FILE = path.join(DATA_DIR, 'visitor-stats.json');
 const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{4,64}$/;
@@ -254,9 +256,14 @@ async function startServer() {
   const httpServer = http.createServer(app);
   const distDir = path.resolve(process.cwd(), 'dist');
   const distIndex = path.join(distDir, 'index.html');
-  const useViteDev = process.env.NODE_ENV === 'development' || !fs.existsSync(distIndex);
+  const isStartScript = process.env.npm_lifecycle_event === 'start';
+  const useViteDev =
+    !isStartScript &&
+    process.env.NODE_ENV !== 'production' &&
+    (process.env.NODE_ENV === 'development' || !fs.existsSync(distIndex));
 
   if (useViteDev) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: { server: httpServer },
@@ -267,8 +274,23 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static(distDir, { maxAge: '1h' }));
+    app.use(
+      express.static(distDir, {
+        maxAge: '1h',
+        setHeaders: (res, filePath) => {
+          if (
+            filePath.endsWith('index.html') ||
+            filePath.endsWith('sw.js') ||
+            filePath.endsWith('registerSW.js') ||
+            filePath.endsWith('manifest.webmanifest')
+          ) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+          }
+        },
+      })
+    );
     app.get(/.*/, (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       res.sendFile(distIndex);
     });
   }
